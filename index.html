@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paula Martín Montero — Psicóloga Deportiva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Base ─────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose:        #F2A7C3;
+      --rose-light:  #FDEAF2;
+      --rose-dark:   #D4789E;
+      --lavender:    #C8B4E8;
+      --lav-light:   #F0EAF9;
+      --sage:        #A8CCBB;
+      --sage-light:  #E6F4EE;
+      --cream:       #FEF8F4;
+      --white:       #FFFFFF;
+      --text-dark:   #3D2B4E;
+      --text-mid:    #6B5280;
+      --text-light:  #9B87A8;
+      --shadow-soft: 0 8px 32px rgba(200,140,190,0.13);
+      --shadow-card: 0 4px 20px rgba(180,120,160,0.10);
+      --radius:      18px;
+      --radius-sm:   10px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── Scrollbar ─────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--rose); border-radius: 10px; }
+
+    /* ─── Navigation ────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 60px;
+      transition: all 0.35s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(254,248,244,0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 20px rgba(200,140,190,0.15);
+      padding: 12px 60px;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-logo span { color: var(--rose-dark); }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-mid);
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -4px;
+      width: 0; height: 2px;
+      background: var(--rose);
+      border-radius: 2px;
+      transition: width 0.25s;
+    }
+
+    .nav-links a:hover { color: var(--rose-dark); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ─── Hero ──────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(
+        145deg,
+        #FDEAF2 0%,
+        #F0EAF9 35%,
+        #E6F4EE 70%,
+        #FEF8F4 100%
+      );
+    }
+
+    /* Decorative blobs */
+    #hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(242,167,195,0.25) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      border-radius: 50%;
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(200,180,232,0.2) 0%, transparent 70%);
+      bottom: -50px; left: -80px;
+      border-radius: 50%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 750px;
+      padding: 0 24px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--white);
+      color: var(--rose-dark);
+      border: 1.5px solid var(--rose);
+      padding: 6px 20px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--rose-dark);
+    }
+
+    .hero-tagline {
+      font-size: 1.15rem;
+      color: var(--text-mid);
+      font-weight: 400;
+      max-width: 520px;
+      margin: 0 auto 40px;
+      line-height: 1.75;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+      color: var(--white);
+      text-decoration: none;
+      padding: 15px 38px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      box-shadow: 0 8px 24px rgba(212,120,158,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(212,120,158,0.45);
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      margin-top: 64px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--rose-dark);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-light);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-hint svg { opacity: 0.5; }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ─── Section Base ──────────────────────────────────── */
+    section { padding: 96px 24px; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rose-dark);
+      background: var(--rose-light);
+      padding: 5px 16px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .section-title em { font-style: italic; color: var(--rose-dark); }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      max-width: 560px;
+      line-height: 1.8;
+    }
+
+    /* ─── About ─────────────────────────────────────────── */
+    #about {
+      background: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .about-image-wrap {
+      position: relative;
+    }
+
+    .about-image-placeholder {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: linear-gradient(160deg, var(--rose-light), var(--lav-light));
+      border-radius: 40% 60% 60% 40% / 50% 50% 60% 40%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--rose-dark);
+    }
+
+    .about-image-placeholder svg {
+      width: 80px;
+      height: 80px;
+      opacity: 0.4;
+    }
+
+    .about-image-placeholder p {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      font-style: italic;
+    }
+
+    .about-blob-accent {
+      position: absolute;
+      width: 120px; height: 120px;
+      background: linear-gradient(135deg, var(--lavender), var(--sage));
+      border-radius: 50%;
+      bottom: -20px; right: -20px;
+      opacity: 0.35;
+      z-index: -1;
+    }
+
+    .about-text h2 { margin-bottom: 20px; }
+
+    .about-text p {
+      color: var(--text-mid);
+      font-size: 1.02rem;
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+
+    .about-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .chip {
+      background: var(--lav-light);
+      color: var(--text-mid);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1.5px solid var(--lavender);
+    }
+
+    /* ─── Services ──────────────────────────────────────── */
+    #services {
+      background: linear-gradient(180deg, var(--cream) 0%, var(--rose-light) 100%);
+    }
+
+    .services-header { text-align: center; margin-bottom: 56px; }
+    .services-header .section-sub { margin: 0 auto; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    .service-card.rose::before  { background: linear-gradient(90deg, var(--rose), var(--rose-dark)); }
+    .service-card.lav::before   { background: linear-gradient(90deg, var(--lavender), #9B7DD4); }
+    .service-card.sage::before  { background: linear-gradient(90deg, var(--sage), #5FAD8F); }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .service-icon {
+      width: 56px; height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 1.6rem;
+    }
+
+    .service-card.rose .service-icon  { background: var(--rose-light); }
+    .service-card.lav .service-icon   { background: var(--lav-light); }
+    .service-card.sage .service-icon  { background: var(--sage-light); }
+
+    .service-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: var(--text-mid);
+      font-size: 0.93rem;
+      line-height: 1.75;
+    }
+
+    /* ─── Experience ─────────────────────────────────────── */
+    #experience { background: var(--white); }
+
+    .exp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+    }
+
+    .exp-column h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--text-dark);
+      margin-bottom: 32px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--rose-light);
+    }
+
+    .timeline { position: relative; }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 16px; top: 6px; bottom: 6px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--rose), var(--lavender));
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 50px;
+      margin-bottom: 36px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 8px; top: 5px;
+      width: 18px; height: 18px;
+      background: var(--white);
+      border: 3px solid var(--rose);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px var(--rose-light);
+    }
+
+    .timeline-item:nth-child(even) .timeline-dot { border-color: var(--lavender); box-shadow: 0 0 0 4px var(--lav-light); }
+
+    .timeline-date {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--rose-dark);
+      margin-bottom: 4px;
+    }
+
+    .timeline-item:nth-child(even) .timeline-date { color: #9B7DD4; }
+
+    .timeline-role {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text-dark);
+      margin-bottom: 2px;
+    }
+
+    .timeline-org {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      margin-bottom: 10px;
+    }
+
+    .timeline-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .timeline-bullets li {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .timeline-bullets li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 9px;
+      width: 5px; height: 5px;
+      background: var(--rose);
+      border-radius: 50%;
+    }
+
+    /* ─── Awards ─────────────────────────────────────────── */
+    #awards {
+      background: linear-gradient(160deg, var(--lav-light) 0%, var(--rose-light) 60%, var(--sage-light) 100%);
+    }
+
+    .awards-header { text-align: center; margin-bottom: 56px; }
+
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .award-card {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(8px);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-card);
+      border: 1.5px solid rgba(255,255,255,0.9);
+      transition: transform 0.25s;
+    }
+
+    .award-card:hover { transform: translateY(-4px); }
+
+    .award-icon {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+
+    .award-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .award-card p {
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+
+    /* ─── Skills ─────────────────────────────────────────── */
+    #skills { background: var(--white); }
+
+    .skills-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .skill-item { }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .skill-bar {
+      height: 8px;
+      background: var(--rose-light);
+      border-radius: 50px;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      border-radius: 50px;
+      background: linear-gradient(90deg, var(--rose), var(--rose-dark));
+      width: 0;
+      transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .skill-fill.lav { background: linear-gradient(90deg, var(--lavender), #9B7DD4); }
+    .skill-fill.sage { background: linear-gradient(90deg, var(--sage), #5FAD8F); }
+
+    .languages-block { }
+
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .lang-card {
+      text-align: center;
+      padding: 28px 16px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      background: var(--cream);
+    }
+
+    .lang-flag {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .lang-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+    }
+
+    .lang-level {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    /* ─── Contact ────────────────────────────────────────── */
+    #contact {
+      background: linear-gradient(145deg, var(--text-dark) 0%, #5C3D80 100%);
+      color: var(--white);
+      text-align: center;
+    }
+
+    #contact .section-label {
+      background: rgba(242,167,195,0.2);
+      color: var(--rose);
+      border: 1px solid rgba(242,167,195,0.3);
+    }
+
+    #contact .section-title { color: var(--white); }
+    #contact .section-title em { color: var(--rose); }
+    #contact .section-sub { color: rgba(255,255,255,0.7); margin: 0 auto 48px; }
+
+    .contact-cards {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      padding: 20px 28px;
+      text-decoration: none;
+      color: var(--white);
+      transition: background 0.2s, transform 0.2s;
+      backdrop-filter: blur(8px);
+    }
+
+    .contact-card:hover {
+      background: rgba(255,255,255,0.14);
+      transform: translateY(-3px);
+    }
+
+    .contact-card-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-card-info { text-align: left; }
+    .contact-card-label { font-size: 0.75rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+    .contact-card-value { font-size: 0.97rem; font-weight: 600; }
+
+    /* ─── Footer ─────────────────────────────────────────── */
+    footer {
+      background: var(--text-dark);
+      text-align: center;
+      padding: 28px;
+      color: rgba(255,255,255,0.35);
+      font-size: 0.82rem;
+    }
+
+    footer span { color: var(--rose); }
+
+    /* ─── Fade-in Animations ─────────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── Responsive ─────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      nav.scrolled { padding: 10px 24px; }
+      .nav-links { gap: 22px; }
+
+      .about-grid,
+      .exp-grid,
+      .skills-layout { grid-template-columns: 1fr; gap: 40px; }
+
+      .services-grid,
+      .awards-grid { grid-template-columns: 1fr 1fr; }
+
+      .about-image-wrap { max-width: 360px; margin: 0 auto; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      section { padding: 64px 16px; }
+      .services-grid,
+      .awards-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 28px; }
+      .lang-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Navigation ─────────────────────────────── -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">Paula <span>M.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">Sobre mi</a></li>
+      <li><a href="#services">Servicios</a></li>
+      <li><a href="#experience">Experiencia</a></li>
+      <li><a href="#awards">Logros</a></li>
+      <li><a href="#contact">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- ─── Hero ───────────────────────────────────── -->
+  <section id="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Psicóloga Deportiva</div>
+      <h1 class="hero-name">Paula <em>Martín</em><br>Montero</h1>
+      <p class="hero-tagline">
+        Ayudo a deportistas a alcanzar su máximo potencial —
+        combinando ciencia psicológica, experiencia deportiva de élite
+        y una pasión genuina por el bienestar mental.
+      </p>
+      <a href="#contact" class="hero-cta">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14v2.92z"/></svg>
+        Hablemos
+      </a>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-number">9.2</div>
+          <div class="stat-label">Nota Media</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">4</div>
+          <div class="stat-label">Años en Golf Universitario</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">7x</div>
+          <div class="stat-label">Golfista de la Semana</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Idiomas</div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>Desliza</span>
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </section>
+
+  <!-- ─── About ──────────────────────────────────── -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-wrap fade-up">
+          <div class="about-image-placeholder">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="40" cy="28" r="16" stroke="#D4789E" stroke-width="3"/>
+              <path d="M12 68c0-15.464 12.536-28 28-28s28 12.536 28 28" stroke="#D4789E" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <p>Añade tu foto aquí</p>
+          </div>
+          <div class="about-blob-accent"></div>
+        </div>
+        <div class="about-text fade-up">
+          <span class="section-label">Sobre mi</span>
+          <h2 class="section-title">Psicología al servicio <em>del deporte</em></h2>
+          <p>
+            Soy Paula Martín Montero, psicóloga deportiva graduada en Baker University (Kansas, EE.UU.)
+            con una nota media de 9.2. Actualmente curso el <strong>Máster en Psicología del Deporte
+            en la Universidad Europea de Madrid</strong>, en colaboración con el <strong>Real Madrid</strong>
+            — una de las instituciones deportivas más prestigiosas del mundo.
+          </p>
+          <p>
+            Como exatleta universitaria de golf durante cuatro temporadas, conozco de primera mano
+            los retos psicológicos que enfrentan los deportistas: la presión competitiva, la
+            gestión de errores y el desarrollo de la resiliencia mental.
+          </p>
+          <p>
+            He diseñado e implementado programas psicológicos desde cero en entornos reales,
+            trabajando con jóvenes golfistas en Nueva York y desarrollando protocolos para
+            atletas universitarios en el Centro de Servicios Psicológicos de Baker University.
+          </p>
+          <div class="about-chips">
+            <span class="chip">Rendimiento Mental</span>
+            <span class="chip">Golf</span>
+            <span class="chip">Fútbol Base</span>
+            <span class="chip">Psicología Infantil</span>
+            <span class="chip">Bienestar Deportivo</span>
+            <span class="chip">Coaching</span>
+            <span class="chip">Real Madrid</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Services ───────────────────────────────── -->
+  <section id="services">
+    <div class="container">
+      <div class="services-header fade-up">
+        <span class="section-label">Servicios</span>
+        <h2 class="section-title">¿En qué te puedo <em>ayudar?</em></h2>
+        <p class="section-sub">
+          Ofrezco un acompañamiento personalizado para deportistas de todos los niveles,
+          desde jóvenes promesas hasta atletas de élite.
+        </p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card rose fade-up">
+          <div class="service-icon">🧠</div>
+          <h3>Rendimiento Mental</h3>
+          <p>Técnicas de concentración, visualización y control emocional para optimizar tu rendimiento en la competición.</p>
+        </div>
+        <div class="service-card lav fade-up">
+          <div class="service-icon">🎯</div>
+          <h3>Gestión de la Presión</h3>
+          <p>Estrategias prácticas para manejar la presión competitiva, superar el miedo al fracaso y rendir bajo estrés.</p>
+        </div>
+        <div class="service-card sage fade-up">
+          <div class="service-icon">💪</div>
+          <h3>Resiliencia y Confianza</h3>
+          <p>Desarrollo de una mentalidad resiliente que te permita superar lesiones, rachas bajas y adversidades.</p>
+        </div>
+        <div class="service-card lav fade-up">
+          <div class="service-icon">🌱</div>
+          <h3>Psicología Infantil y Juvenil</h3>
+          <p>Programas adaptados a jóvenes deportistas, fomentando el amor por el deporte y el crecimiento personal.</p>
+        </div>
+        <div class="service-card sage fade-up">
+          <div class="service-icon">🤝</div>
+          <h3>Dinámicas de Equipo</h3>
+          <p>Fortalecimiento de la cohesión grupal, comunicación asertiva y liderazgo dentro del equipo deportivo.</p>
+        </div>
+        <div class="service-card rose fade-up">
+          <div class="service-icon">📋</div>
+          <h3>Evaluación y Diagnóstico</h3>
+          <p>Evaluaciones psicológicas especializadas para identificar fortalezas y áreas de mejora en el perfil mental del deportista.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Experience ─────────────────────────────── -->
+  <section id="experience">
+    <div class="container">
+      <div class="fade-up" style="margin-bottom:56px;">
+        <span class="section-label">Trayectoria</span>
+        <h2 class="section-title">Experiencia y <em>Formación</em></h2>
+      </div>
+      <div class="exp-grid">
+        <!-- Experience column -->
+        <div class="fade-up">
+          <h3>Experiencia Profesional</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">Actualidad</div>
+              <div class="timeline-role">Becaria de Psicología Deportiva</div>
+              <div class="timeline-org">Cantera UD Sanse — San Sebastián de los Reyes, Madrid</div>
+              <ul class="timeline-bullets">
+                <li>Psicóloga deportiva en prácticas en la cantera del club, trabajando con futbolistas en formación de distintas categorías.</li>
+                <li>Diseño e implementación de programas de desarrollo psicológico adaptados al fútbol base y de formación.</li>
+                <li>Apoyo individualizado y grupal para la gestión emocional, concentración y rendimiento en competición.</li>
+              </ul>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">Mayo 2025 — Oct 2025</div>
+              <div class="timeline-role">Psicóloga Deportiva</div>
+              <div class="timeline-org">Chelsea Piers Golf Course — Manhattan, NY</div>
+              <ul class="timeline-bullets">
+                <li>Psicóloga principal del club, diseñando un currículo psicológico integral desde cero adaptado al entorno deportivo.</li>
+                <li>Desarrollé un programa psicológico enfocado en golf infantil y juvenil para extensión a clases privadas.</li>
+                <li>Coach personal de golf para niños y jóvenes de diferentes edades en campamento de verano y curso escolar.</li>
+                <li>Tareas administrativas del club, fortaleciendo habilidades de comunicación y atención al cliente.</li>
+              </ul>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">Otoño 2024</div>
+              <div class="timeline-role">Prácticas en Servicios Psicológicos</div>
+              <div class="timeline-org">Baker University — Baldwin City, KS</div>
+              <ul class="timeline-bullets">
+                <li>Organicé eventos de salud mental con el departamento de Bienestar de la Universidad.</li>
+                <li>Aprendí y apliqué evaluaciones psicológicas.</li>
+                <li>Desarrollé un protocolo de psicología deportiva para atletas de Baker University.</li>
+              </ul>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">Ago 2021 — Mayo 2023</div>
+              <div class="timeline-role">Asistente de Éxito Académico</div>
+              <div class="timeline-org">Baker University — Baldwin City, KS</div>
+              <ul class="timeline-bullets">
+                <li>Apoyo a estudiantes durante exámenes e identificación de necesidades académicas.</li>
+                <li>Colaboré con el personal docente para implementar medidas de apoyo.</li>
+                <li>Monitoreé el progreso estudiantil y brindé retroalimentación continua.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <!-- Education column -->
+        <div class="fade-up">
+          <h3>Educación</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">Actualidad</div>
+              <div class="timeline-role">Máster en Psicología del Deporte</div>
+              <div class="timeline-org">Universidad Europea de Madrid — en colaboración con el Real Madrid</div>
+              <ul class="timeline-bullets">
+                <li>Formación de posgrado especializada en psicología aplicada al deporte de alto rendimiento.</li>
+                <li>Programa desarrollado en colaboración con el Real Madrid, referente mundial en gestión del rendimiento deportivo.</li>
+                <li>Aplicación práctica de metodologías psicológicas en contextos de élite.</li>
+              </ul>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">Agosto 2021 — Mayo 2025</div>
+              <div class="timeline-role">Grado en Psicología</div>
+              <div class="timeline-org">Baker University — Baldwin City, KS, EE.UU.</div>
+              <ul class="timeline-bullets">
+                <li>Minors en Empresariales y Liderazgo.</li>
+                <li>Nota Media: <strong>9.2</strong></li>
+                <li>Miembro del equipo de golf femenino universitario (4 temporadas).</li>
+                <li>Presentación de investigación en la Asociación PERK de Kansas.</li>
+              </ul>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">Bachillerato</div>
+              <div class="timeline-role">Diploma Dual</div>
+              <div class="timeline-org">Colegio Europeo Aristos — Madrid, España</div>
+              <ul class="timeline-bullets">
+                <li>Formación bilingüe con diploma dual.</li>
+                <li>Base académica internacional para estudios universitarios en EE.UU.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Awards ─────────────────────────────────── -->
+  <section id="awards">
+    <div class="container">
+      <div class="awards-header fade-up">
+        <span class="section-label">Logros</span>
+        <h2 class="section-title">Honores y <em>Reconocimientos</em></h2>
+        <p class="section-sub" style="margin: 0 auto;">
+          Una trayectoria marcada por la excelencia tanto dentro como fuera de la pista.
+        </p>
+      </div>
+      <div class="awards-grid">
+        <div class="award-card fade-up">
+          <div class="award-icon">🏆</div>
+          <h4>Psi Chi — Sociedad de Honor Internacional</h4>
+          <p>Miembro desde 2024 · Psicología</p>
+        </div>
+        <div class="award-card fade-up">
+          <div class="award-icon">🎓</div>
+          <h4>Lista de Honor del Decano</h4>
+          <p>Baker University · Otoño 2021 — Primavera 2025</p>
+        </div>
+        <div class="award-card fade-up">
+          <div class="award-icon">⭐</div>
+          <h4>Phi Eta Sigma</h4>
+          <p>Sociedad Nacional de Honor · Baker University</p>
+        </div>
+        <div class="award-card fade-up">
+          <div class="award-icon">⛳</div>
+          <h4>WGCA All-American Académica</h4>
+          <p>Equipo Académico · Temporada 2023-2024</p>
+        </div>
+        <div class="award-card fade-up">
+          <div class="award-icon">🥇</div>
+          <h4>All-Conference Team</h4>
+          <p>Heart of America Conference · 2023, 2024, 2025</p>
+        </div>
+        <div class="award-card fade-up">
+          <div class="award-icon">✨</div>
+          <h4>Golfista de la Semana</h4>
+          <p>Heart of America Conference · 7 veces</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Skills ─────────────────────────────────── -->
+  <section id="skills">
+    <div class="container">
+      <div class="skills-layout">
+        <div class="fade-up">
+          <span class="section-label">Habilidades</span>
+          <h2 class="section-title" style="margin-bottom:36px;">Competencias <em>clave</em></h2>
+          <div class="skills-list">
+            <div class="skill-item">
+              <div class="skill-header"><span>Comunicación interpersonal</span><span>95%</span></div>
+              <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header"><span>Pensamiento crítico</span><span>90%</span></div>
+              <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header"><span>Organización y planificación</span><span>92%</span></div>
+              <div class="skill-bar"><div class="skill-fill lav" data-width="92"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header"><span>Pensamiento creativo</span><span>88%</span></div>
+              <div class="skill-bar"><div class="skill-fill lav" data-width="88"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header"><span>Liderazgo y trabajo en equipo</span><span>93%</span></div>
+              <div class="skill-bar"><div class="skill-fill sage" data-width="93"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header"><span>Gestión del tiempo</span><span>90%</span></div>
+              <div class="skill-bar"><div class="skill-fill sage" data-width="90"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="languages-block fade-up">
+          <span class="section-label">Idiomas</span>
+          <h2 class="section-title" style="margin-bottom:8px;">Comunicación <em>global</em></h2>
+          <p style="color:var(--text-mid); font-size:0.95rem; margin-bottom: 8px;">La conexión empieza por hablar el mismo idioma.</p>
+          <div class="lang-grid">
+            <div class="lang-card">
+              <div class="lang-flag">🇪🇸</div>
+              <div class="lang-name">Español</div>
+              <div class="lang-level">Nativo</div>
+            </div>
+            <div class="lang-card">
+              <div class="lang-flag">🇺🇸</div>
+              <div class="lang-name">Inglés</div>
+              <div class="lang-level">Fluido</div>
+            </div>
+            <div class="lang-card">
+              <div class="lang-flag">🇩🇪</div>
+              <div class="lang-name">Alemán</div>
+              <div class="lang-level">Básico</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Contact ────────────────────────────────── -->
+  <section id="contact">
+    <div class="container">
+      <span class="section-label">Contacto</span>
+      <h2 class="section-title">¿Listo para dar el <em>siguiente paso?</em></h2>
+      <p class="section-sub">
+        Estoy disponible para consultas, colaboraciones y programas personalizados.
+        No dudes en escribirme — me encantará conocer tu historia.
+      </p>
+      <div class="contact-cards">
+        <a href="mailto:martinmontero21@gmail.com" class="contact-card">
+          <div class="contact-card-icon">✉️</div>
+          <div class="contact-card-info">
+            <div class="contact-card-label">Email</div>
+            <div class="contact-card-value">martinmontero21@gmail.com</div>
+          </div>
+        </a>
+        <a href="tel:+34628994064" class="contact-card">
+          <div class="contact-card-icon">📞</div>
+          <div class="contact-card-info">
+            <div class="contact-card-label">Teléfono</div>
+            <div class="contact-card-value">628 994 064</div>
+          </div>
+        </a>
+        <div class="contact-card" style="cursor:default;">
+          <div class="contact-card-icon">📍</div>
+          <div class="contact-card-info">
+            <div class="contact-card-label">Ubicación</div>
+            <div class="contact-card-value">Madrid, España</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Footer ─────────────────────────────────── -->
+  <footer>
+    <p>&copy; 2025 Paula Martín Montero — Psicóloga Deportiva. Hecho con <span>♥</span> en Madrid.</p>
+  </footer>
+
+  <!-- ─── Scripts ────────────────────────────────── -->
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Intersection Observer for fade-up animations + skill bars
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // Animate skill bars inside visible elements
+          entry.target.querySelectorAll('.skill-fill[data-width]').forEach(bar => {
+            setTimeout(() => {
+              bar.style.width = bar.dataset.width + '%';
+            }, 200);
+          });
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
